@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-09T23:00:00Z",
+  "title": "Design System: debate-board",
+  "extensions": {
+    "colorMeta": {
+      "editorial-amber": {
+        "role": "primary",
+        "displayName": "Editorial Amber",
+        "canonical": "oklch(58% 0.18 55)",
+        "tonalRamp": [
+          "oklch(15% 0.04 55)",
+          "oklch(25% 0.08 55)",
+          "oklch(35% 0.12 55)",
+          "oklch(42% 0.14 48)",
+          "oklch(58% 0.18 55)",
+          "oklch(72% 0.14 58)",
+          "oklch(85% 0.06 60)",
+          "oklch(96% 0.015 65)"
+        ]
+      },
+      "editorial-amber-deep": {
+        "role": "primary",
+        "displayName": "Editorial Amber Deep",
+        "canonical": "oklch(42% 0.14 48)"
+      },
+      "editorial-amber-pale": {
+        "role": "primary",
+        "displayName": "Editorial Amber Pale",
+        "canonical": "oklch(96% 0.015 65)"
+      },
+      "deep-slate": {
+        "role": "neutral",
+        "displayName": "Deep Slate",
+        "canonical": "oklch(16% 0.004 70)",
+        "tonalRamp": [
+          "oklch(8% 0.002 70)",
+          "oklch(12% 0.003 70)",
+          "oklch(16% 0.004 70)",
+          "oklch(20% 0.005 70)",
+          "oklch(25% 0.006 70)",
+          "oklch(30% 0.005 70)",
+          "oklch(38% 0.004 70)",
+          "oklch(50% 0.003 70)"
+        ]
+      },
+      "warm-slate": {
+        "role": "neutral",
+        "displayName": "Warm Slate",
+        "canonical": "oklch(25% 0.006 70)"
+      },
+      "paper-cream": {
+        "role": "neutral",
+        "displayName": "Paper Cream",
+        "canonical": "oklch(96% 0.007 85)"
+      },
+      "paper-warm": {
+        "role": "neutral",
+        "displayName": "Paper Warm",
+        "canonical": "oklch(92% 0.01 85)"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "oklch(38% 0.004 70)"
+      },
+      "dissent-cool": {
+        "role": "secondary",
+        "displayName": "Dissent Cool",
+        "canonical": "oklch(44% 0.06 240)",
+        "tonalRamp": [
+          "oklch(15% 0.03 240)",
+          "oklch(28% 0.04 240)",
+          "oklch(44% 0.06 240)",
+          "oklch(58% 0.05 240)",
+          "oklch(72% 0.04 240)",
+          "oklch(84% 0.03 240)",
+          "oklch(92% 0.015 240)",
+          "oklch(97% 0.005 240)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The consensus verdict. Used exactly once per session." },
+      "headline": { "displayName": "Headline", "purpose": "Section headers, agent names in boardroom view." },
+      "title": { "displayName": "Title", "purpose": "Agent position statements, mode names, wizard step labels." },
+      "body": { "displayName": "Body", "purpose": "Agent reasoning, evidence paragraphs, recommendation body. Max 68ch." },
+      "label": { "displayName": "Label", "purpose": "UI labels, step indicators, mode badges. JetBrains Mono, all-caps." },
+      "evidence": { "displayName": "Evidence", "purpose": "Reasoning chains, source citations, confidence scores. JetBrains Mono." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.7, 0, 0.3, 1)",
+        "purpose": "Default easing for spatial transitions: round changes, agent seating, consensus assembly."
+      },
+      {
+        "name": "ease-gavel",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Gavel descent animation. Heavier than editorial; conveys weight."
+      },
+      {
+        "name": "duration-round",
+        "value": "600ms",
+        "purpose": "Round transition duration. Agent cards shift position, new round header animates in."
+      },
+      {
+        "name": "duration-gavel",
+        "value": "900ms",
+        "purpose": "Gavel descent + settle. The longest animation; it ends the session."
+      },
+      {
+        "name": "duration-consensus-assemble",
+        "value": "400ms",
+        "purpose": "Per-element stagger when consensus view assembles from components."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The commitment button. Used for Launch Session, New Session. All-caps mono label on editorial amber. Zero radius.",
+      "html": "<button class=\"ds-btn-primary\">LAUNCH SESSION</button>",
+      "css": ".ds-btn-primary { background: #b85c00; color: #f7f4ed; padding: 14px 36px; border: none; border-radius: 0; font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-primary:hover { background: #7a3b00; } .ds-btn-primary:focus-visible { outline: 2px solid #b85c00; outline-offset: 2px; } .ds-btn-primary:active { background: #7a3b00; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Understated action. Used for Back, Clear, Re-run. Border like a print rule line.",
+      "html": "<button class=\"ds-btn-secondary\">BACK</button>",
+      "css": ".ds-btn-secondary { background: transparent; color: #4a4540; padding: 14px 36px; border: 1px solid rgba(74,69,64,0.3); border-radius: 0; font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; transition: border-color 150ms ease-out, color 150ms ease-out; } .ds-btn-secondary:hover { border-color: #4a4540; color: #1a1815; } .ds-btn-secondary:focus-visible { outline: 2px solid #b85c00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Consensus Gauge",
+      "kind": "custom",
+      "refersTo": "consensus-gauge",
+      "description": "SVG circular gauge showing consensus score 0-100. Editorial amber arc on deep slate track. Display typography in center.",
+      "html": "<div class=\"ds-consensus-gauge\"><svg viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#2d2a25\" stroke-width=\"8\"/><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#b85c00\" stroke-width=\"8\" stroke-dasharray=\"261\" stroke-dashoffset=\"78\" stroke-linecap=\"butt\" transform=\"rotate(-90 60 60)\"/></svg><span class=\"ds-consensus-value\">78%</span></div>",
+      "css": ".ds-consensus-gauge { position: relative; display: inline-flex; align-items: center; justify-content: center; } .ds-consensus-value { position: absolute; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 600; line-height: 1.15; color: #f7f4ed; }"
+    },
+    {
+      "name": "Agent Card",
+      "kind": "card",
+      "refersTo": "card-agent",
+      "description": "Boardroom agent nameplate. Warm slate background, structured layout, no shadows or borders. Displays agent name (headline), role (label), reasoning excerpt (body), and model badge.",
+      "html": "<div class=\"ds-agent-card\"><div class=\"ds-agent-card-header\"><h3 class=\"ds-agent-name\">The Strategist</h3><span class=\"ds-agent-role\">STRATEGIC PLANNER</span></div><p class=\"ds-agent-reasoning\">The standard advice is 'raise when you can.' But strategy isn't standard advice. Let me map the system...</p><div class=\"ds-agent-meta\"><span class=\"ds-agent-model\">LLAMA-4-SCOUT</span></div></div>",
+      "css": ".ds-agent-card { background: #2d2a25; color: #ede6d8; padding: 20px; border-radius: 0; font-family: Georgia, 'Times New Roman', serif; } .ds-agent-card-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; } .ds-agent-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 600; color: #f7f4ed; margin: 0; } .ds-agent-role { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #b85c00; } .ds-agent-reasoning { font-size: 1rem; line-height: 1.6; color: #ede6d8; max-width: 68ch; margin: 0 0 12px; } .ds-agent-meta { display: flex; gap: 8px; } .ds-agent-model { font-family: 'JetBrains Mono', monospace; font-size: 0.625rem; color: #4a4540; background: rgba(247,244,237,0.08); padding: 2px 8px; border-radius: 0; }"
+    },
+    {
+      "name": "Minority Report Card",
+      "kind": "card",
+      "refersTo": "card-dissent",
+      "description": "The dissent panel. Dissent Cool background, set in larger type than the agreement stats. Displayed prominently because dissent matters more than consensus.",
+      "html": "<div class=\"ds-dissent-card\"><h3 class=\"ds-dissent-header\">MINORITY REPORT</h3><p class=\"ds-dissent-body\">The board reached consensus on direction, but one agent identified a risk the majority dismissed. The assumption that market conditions will hold through Q4 is untested against the specific scenario of a competitor raising a larger round.</p></div>",
+      "css": ".ds-dissent-card { background: #3d5a6e; color: #f7f4ed; padding: 28px 24px; border-radius: 0; } .ds-dissent-header { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(247,244,237,0.7); margin: 0 0 16px; } .ds-dissent-body { font-family: Georgia, serif; font-size: 1.125rem; font-weight: 500; line-height: 1.35; color: #f7f4ed; max-width: 68ch; margin: 0; }"
+    },
+    {
+      "name": "Question Textarea",
+      "kind": "input",
+      "refersTo": "input-question",
+      "description": "The decision framing input. Paper-warm background, no border, serif body text. Feels like writing on paper. Focus: single amber bottom line.",
+      "html": "<textarea class=\"ds-textarea-question\" placeholder=\"What decision are you facing?\" rows=\"3\">Should we raise a seed round or bootstrap through Q4?</textarea>",
+      "css": ".ds-textarea-question { width: 100%; background: #ede6d8; color: #4a4540; border: none; border-radius: 0; padding: 20px; font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.6; resize: vertical; outline: none; } .ds-textarea-question::placeholder { color: rgba(74,69,64,0.4); font-style: italic; } .ds-textarea-question:focus { border-bottom: 2px solid #b85c00; }"
+    },
+    {
+      "name": "Mode Selector Card",
+      "kind": "card",
+      "refersTo": "card-mode",
+      "description": "Session mode picker card. Selected state: amber left-positioned indicator, amber-tinted background.",
+      "html": "<div class=\"ds-mode-card ds-mode-card--selected\"><span class=\"ds-mode-icon\">◉</span><div class=\"ds-mode-content\"><strong class=\"ds-mode-name\">The Boardroom</strong><p class=\"ds-mode-desc\">Collaborative multi-perspective advice from your full team.</p><span class=\"ds-mode-example\">Should we raise a Series A now or wait?</span></div></div>",
+      "css": ".ds-mode-card { display: flex; gap: 16px; align-items: flex-start; background: #2d2a25; padding: 20px; border-radius: 0; position: relative; cursor: pointer; transition: background-color 150ms ease-out; } .ds-mode-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: transparent; transition: background-color 150ms ease-out; } .ds-mode-card--selected { background: rgba(184,92,0,0.08); } .ds-mode-card--selected::before { background: #b85c00; } .ds-mode-card:hover:not(.ds-mode-card--selected) { background: rgba(45,42,37,0.6); } .ds-mode-icon { font-size: 1.5rem; color: #b85c00; flex-shrink: 0; width: 32px; text-align: center; } .ds-mode-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.125rem; font-weight: 500; color: #f7f4ed; display: block; } .ds-mode-desc { font-family: Georgia, serif; font-size: 0.875rem; color: rgba(247,244,237,0.6); margin: 4px 0; } .ds-mode-example { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: rgba(247,244,237,0.35); font-style: italic; }"
+    },
+    {
+      "name": "Wizard Stepper",
+      "kind": "nav",
+      "refersTo": "nav-stepper",
+      "description": "Horizontal rule line with step labels above. Current step in amber. Completed in ink. Future muted. No dots, circles, or progress bars.",
+      "html": "<nav class=\"ds-stepper\"><span class=\"ds-stepper-step ds-stepper-step--done\">1. Frame</span><span class=\"ds-stepper-sep\">→</span><span class=\"ds-stepper-step ds-stepper-step--current\">2. Assemble</span><span class=\"ds-stepper-sep\">→</span><span class=\"ds-stepper-step\">3. Debate</span><span class=\"ds-stepper-sep\">→</span><span class=\"ds-stepper-step\">4. Consensus</span></nav>",
+      "css": ".ds-stepper { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(237,230,216,0.15); margin-bottom: 40px; } .ds-stepper-step { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: rgba(237,230,216,0.3); } .ds-stepper-step--current { color: #b85c00; } .ds-stepper-step--done { color: #4a4540; } .ds-stepper-sep { color: rgba(237,230,216,0.15); font-family: monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Chamber",
+    "overview": "This is not a chat interface. It is a published verdict. The design system treats every agent response as set type, every consensus as a headline, every minority report as a sidebar that demands to be read. The interface feels like a well-printed broadsheet from 1972: authoritative, accountable, unafraid of saying something difficult in large type. The Editorial Chamber operates on three principles drawn from print design. First, hierarchy is moral: the minority report is set in larger type than the majority agreement because dissent carries more weight than consensus. Second, space is punctuation: generous whitespace around hard truths gives the reader room to absorb them. Third, the gavel is real: every interaction ends with a verdict that feels permanent, not ephemeral.",
+    "keyCharacteristics": [
+      "Amber carries 30-40% of the visual weight as the committed accent; deep warm slate is the structural ground.",
+      "Serif display type (Cormorant Garamond) for hierarchy; JetBrains Mono for evidence and data.",
+      "Flat surfaces with zero border-radius on primary elements. The editorial voice is sharp, not soft.",
+      "Spatial motion via anime.js: round transitions, agent seating, consensus assembly.",
+      "Light-on-dark editorial base with paper-cream reading surfaces for long-form text."
+    ],
+    "rules": [
+      {
+        "name": "The Gavel Rule",
+        "body": "Only Editorial Amber may appear on decision-affirming elements (consensus score, final recommendation header, launch button). If another element uses amber, it must have a semantic claim to do so. Decorative amber is forbidden.",
+        "section": "colors"
+      },
+      {
+        "name": "The Slate Temperature Rule",
+        "body": "Every neutral must carry chroma between 0.004 and 0.01 toward the amber hue (55-85 degrees in OKLCH). Pure gray (chroma 0) is cold and algorithmic; warm gray is human. Never use oklch(N 0 0) anywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict Weight Rule",
+        "body": "Display weight (600) is reserved for the consensus verdict. No other element uses display size. If everything is a headline, nothing is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Evidence Gap Rule",
+        "body": "Evidence text (mono) must be separated from reasoning text (serif) by at least one line-height of whitespace. The visual gap signals the epistemic gap: evidence is not opinion.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest. Depth is conveyed through tonal layering (the warm slate family) and spatial motion (anime.js z-transforms). Drop shadows are prohibited outside of focus-visible indicators.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Use Editorial Amber exclusively for decision-affirming elements: the consensus gauge, the launch button, the gavel, the final recommendation header.",
+      "Set the minority report in larger type than the agreement statistics.",
+      "Use JetBrains Mono for all evidence, source citations, confidence scores, and reasoning chains.",
+      "Use tonal layering (Deep Slate → Warm Slate → Paper surfaces) to create depth. No drop shadows.",
+      "Animate round transitions, agent seating, and the gavel descent with anime.js.",
+      "Keep every neutral at chroma 0.004-0.01 toward amber. Pure gray is prohibited.",
+      "Use zero border-radius on buttons, chips, and containers."
+    ],
+    "donts": [
+      "Don't use rounded corners larger than 8px anywhere.",
+      "Don't use ChatGPT's friendly-chatbot aesthetic: no gradient avatars, no purple accents, no bouncing dots.",
+      "Don't use the generic SaaS dashboard pattern: no sidebar navigation, no stat cards, no blue CTAs.",
+      "Don't use AI slop defaults: no uncustomized shadcn/ui styles, no generated-looking card grids, no decorative blobs or glass cards, no gradient text.",
+      "Don't use cold enterprise gray-on-gray. If a surface lacks the warm-slate tint, it will feel like an IBM data table.",
+      "Don't use side-stripe borders greater than 1px as colored accents.",
+      "Don't use drop shadows outside of focus-visible indicators.",
+      "Don't gamify decisions: no points, no streaks, no badges, no engagement tricks."
+    ]
+  }
+}

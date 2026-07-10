@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* === Quorum Design System ===
+   Ported from the Claude Design source (Quorum.dc.html): paper-cream
+   surfaces, near-black ink, terracotta accent. Light theme only — no
+   dark-mode variant exists anywhere in this app. The `dark` variant below
+   stays scoped to a `.dark` class that nothing ever applies — a Tailwind v4
+   default would otherwise follow the OS `prefers-color-scheme`, which is
+   exactly the accidental dark theme this file forbids.
+*/
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+}
+
+/* === Quorum Root Tokens === */
+
+:root {
+  /* Primary: terracotta */
+  --primary: #C1502B;
+  --primary-foreground: #F3EFE4;
+
+  /* Structure: paper cream ground */
+  --background: #F3EFE4;
+  --foreground: #211D14;
+
+  /* Cards: deeper cream half-step */
+  --card: #EAE2CF;
+  --card-foreground: #211D14;
+
+  /* Popovers: matching cards */
+  --popover: #EAE2CF;
+  --popover-foreground: #211D14;
+
+  /* Secondary: subtle warm surface */
+  --secondary: #EAE2CF;
+  --secondary-foreground: #211D14;
+
+  /* Muted: for less prominent elements */
+  --muted: #EAE2CF;
+  --muted-foreground: #6B6354;
+
+  /* Accent: pale terracotta for highlighted areas */
+  --accent: #EAD0BE;
+  --accent-foreground: #211D14;
+
+  /* Destructive: warm red, distinct from the terracotta primary */
+  --destructive: #A6341C;
+
+  /* Borders: warm, understated */
+  --border: #D9D2C0;
+  --input: #EAE2CF;
+
+  /* Ring (focus): terracotta */
+  --ring: #C1502B;
+
+  /* Charts: warm tonal scale */
+  --chart-1: #C1502B;
+  --chart-2: #3D5A6E;
+  --chart-3: #9C3F21;
+  --chart-4: #EAE2CF;
+  --chart-5: #8C8471;
+
+  /* Radii: editorial voice is sharp; ceiling at 2px */
+  --radius: 2px;
+
+  /* Sidebar: matching structure */
+  --sidebar: #F3EFE4;
+  --sidebar-foreground: #211D14;
+  --sidebar-primary: #C1502B;
+  --sidebar-primary-foreground: #F3EFE4;
+  --sidebar-accent: #EAE2CF;
+  --sidebar-accent-foreground: #211D14;
+  --sidebar-border: #D9D2C0;
+  --sidebar-ring: #C1502B;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: repeating-linear-gradient(to right, rgba(33,29,20,0.05) 0, rgba(33,29,20,0.05) 1px, transparent 1px, transparent 48px), repeating-linear-gradient(to bottom, rgba(33,29,20,0.05) 0, rgba(33,29,20,0.05) 1px, transparent 1px, transparent 48px);
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    background: #EAD0BE;
+    color: #211D14;
+  }
+}
