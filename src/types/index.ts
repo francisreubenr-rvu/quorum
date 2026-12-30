@@ -1,5 +1,5 @@
 // Core type definitions for debate-board
-// Mirrors the database schema in PLAN.md Section 9
+// Mirrors the database schema in docs/planning/plan.md Section 9
 
 // ============ Synth Personas ============
 
