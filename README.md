@@ -4,6 +4,10 @@
 
 Quorum puts your hardest decision in front of a panel of AI advisors. They argue it out in rounds, and you get one verdict with a confidence score and the strongest objection to it.
 
+<p align="center">
+  <img src="docs/images/board.webp" alt="Setting up a session: the question &quot;Raise funding or bootstrap?&quot; is filled in and the Boardroom mode is chosen." width="100%">
+</p>
+
 ## How a session runs
 
 ```mermaid
