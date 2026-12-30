@@ -20,7 +20,7 @@ const MODE_CONFIGS: Array<{
 ];
 
 /** Heuristic question-to-mode classifier — keyword matching, no LLM call.
- * A placeholder for the LLM-based classifier in PLAN.md §5; upgrade path is swapping
+ * A placeholder for the LLM-based classifier in docs/planning/plan.md §5; upgrade path is swapping
  * this function for a call through lib/llm/adapter.ts once that's worth the latency/cost. */
 function classifyMode(question: string): { mode: SessionMode; rationale: string } | null {
   const q = question.toLowerCase();
@@ -77,7 +77,7 @@ function confidenceQualifier(agreeCount: number, clashCount: number, confidence:
   return `${confidenceLabel} — ${alignment}`;
 }
 
-/** Lightweight stand-in for PLAN.md §4.4's 2D diversity heatmap — flags framework clustering
+/** Lightweight stand-in for docs/planning/plan.md §4.4's 2D diversity heatmap — flags framework clustering
  * across the selected panel using data already on SynthPersona (no new backend needed). */
 function diversityWarning(selected: SynthPersona[]): string | null {
   if (selected.length < 2) return null;

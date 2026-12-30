@@ -30,8 +30,8 @@ src/
     debateStore.ts        ← Zustand store for wizard state
   types/
     index.ts              ← All TypeScript types
-  PLAN.md                 ← Full implementation plan (v2.1, roast-converged)
-  ROAST.md                ← Roast-loop findings and convergence record
+  docs/planning/plan.md         ← Full implementation plan (v2.1)
+  docs/planning/plan-review.md  ← Review findings on the plan
 ```
 
 ## Current phase: Phase 1 (Core Debate Engine) — BUILDING
